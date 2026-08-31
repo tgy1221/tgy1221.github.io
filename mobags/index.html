@@ -253,536 +253,357 @@
       .publication-title { font-size: 1.4rem; }
       .stat-number { font-size: 1.8rem; }
     }
+
+    /* ── added: real media treatment ─────────── */
+    .grid-video {
+      width: 100%; display: block; border-radius: 10px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.13); background: #000;
+    }
+    .scene-card { margin-bottom: 2.6rem; }
+    .scene-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: .5rem; margin-bottom: .7rem;
+    }
+    .scene-name {
+      font-family: 'Google Sans', sans-serif; font-weight: 700;
+      font-size: 1.15rem; color: #1a1a2e;
+    }
+    .scene-tag {
+      font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: #6b6b7b;
+      background: #ececf3; border-radius: 20px; padding: .22rem .8rem;
+    }
+    .quad-legend {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: .5rem; margin-top: .7rem;
+    }
+    .quad-legend span {
+      font-size: .78rem; font-weight: 600; text-align: center;
+      padding: .32rem .2rem; border-radius: 5px; background: #f0f0f5; color: #444;
+    }
+    .quad-legend .is-ours { background: #f5c518; color: #1a1a2e; }
+    @media (max-width: 600px) { .quad-legend { grid-template-columns: repeat(2,1fr); } }
+
+    .talk-wrap { max-width: 940px; margin: 0 auto; }
+    .yt-embed { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 12px;
+                overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,.22); background:#000; }
+    .yt-embed iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:0; }
+    .talk-video {
+      width: 100%; border-radius: 12px; display: block;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.22); background: #000;
+    }
+
+    .rtable { width: 100%; border-collapse: collapse; font-size: .93rem; background: #fff;
+              border-radius: 10px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,.08); }
+    .rtable th, .rtable td { padding: .62rem .9rem; text-align: right; }
+    .rtable th:first-child, .rtable td:first-child { text-align: left; }
+    .rtable thead th { background: #1a1a2e; color: #fff; font-weight: 600;
+                       font-size: .82rem; letter-spacing: .03em; }
+    .rtable tbody tr { border-top: 1px solid #eee; }
+    .rtable tbody tr.ours { background: #fff9e0; }
+    .rtable tbody tr.ours td { font-weight: 700; color: #1a1a2e; }
+    .tbl-note { font-size: .82rem; color: #777; margin-top: .6rem; }
+    .fig-img { width:100%; border-radius:10px; box-shadow:0 2px 18px rgba(0,0,0,.10); display:block; }
   </style>
 </head>
 <body>
 
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  NAVBAR                                  ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
+
+<!-- ══════════════ NAVBAR ══════════════ -->
 <nav class="navbar" role="navigation" aria-label="main navigation">
-  <div class="container">
-    <div class="navbar-brand">
-      <a class="navbar-item" href="https://tgy1221.github.io/" style="font-weight:600; color:#302b63;">
-        ← Tan Guan Yuan
-      </a>
-    </div>
+  <div class="navbar-brand">
+    <a class="navbar-item" href="../"><strong>&larr;&nbsp; Guan Yuan Tan</strong></a>
   </div>
 </nav>
 
-
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  HEADER / HERO                           ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
+<!-- ══════════════ HERO ══════════════ -->
 <section class="publication-header">
-  <div class="container">
+  <div class="container has-text-centered">
     <div class="columns is-centered">
-      <div class="column is-10 has-text-centered">
-
-        <div class="venue-badge">ECCV 2026</div>
-
-        <h1 class="publication-title">
-          MoBa-GS: Learning a Spatially-Varying Motion Basis<br>
-          over a Dynamic Canonical Space for 4D Reconstruction
-        </h1>
-
-        <div class="is-size-5 publication-authors" style="margin-top:1.2rem;">
-          <span class="author-block">
-            <a href="https://openreview.net/profile?id=~Guan_Yuan_Tan1">Guan Yuan Tan</a><sup>1</sup>,&nbsp;
-          </span>
-          <span class="author-block">
-            <a href="https://openreview.net/profile?id=~Arghya_Pal1">Arghya Pal</a><sup>1</sup>,&nbsp;
-          </span>
-          <span class="author-block">
-            <a href="https://openreview.net/profile?id=~Sailaja_Rajanala1">Sailaja Rajanala</a><sup>1</sup>,&nbsp;
-          </span>
-          <span class="author-block">
-            <a href="https://openreview.net/profile?id=~Rapha%C3%ABl_C-W_Phan1">Raphaël C-W Phan</a><sup>1</sup>,&nbsp;
-          </span>
-          <span class="author-block">
-            <a href="https://openreview.net/profile?id=~Chee-Ming_Ting1">Chee-Ming Ting</a><sup>1</sup>
-          </span>
+      <div class="column is-10">
+        <span class="venue-badge">ECCV 2026</span>
+        <h1 class="publication-title">MoBa-GS: Learning a Spatially-Varying Motion Basis<br>over a Dynamic Canonical Space for 4D Reconstruction</h1>
+        <div class="publication-authors" style="margin-top:1.4rem; font-size:1.05rem;">
+          <span class="author-block"><a href="https://tgy1221.github.io">Guan Yuan Tan</a>,</span>
+          <span class="author-block">Arghya Pal,</span>
+          <span class="author-block">Sailaja Rajanala,</span>
+          <span class="author-block">Rapha&euml;l C.-W. Phan,</span>
+          <span class="author-block">Chee-Ming Ting</span>
         </div>
-
-        <div class="is-size-6 publication-authors" style="margin-top:0.6rem; color:rgba(255,255,255,0.65);">
-          <span><sup>1</sup>Monash University</span>
+        <div class="publication-authors" style="margin-top:.6rem; font-size:.95rem; opacity:.8;">
+          School of Information Technology, Monash University Malaysia
         </div>
-
-        <!-- Action buttons -->
-        <div class="publication-links" style="margin-top:1.6rem;">
-          <div class="buttons is-centered">
-            <a href="#" class="button is-dark is-rounded">
-              <span class="icon"><i class="fas fa-file-pdf"></i></span>
-              <span>Paper</span>
-            </a>
-            <a href="#" class="button is-dark is-rounded">
-              <span class="icon"><i class="ai ai-arxiv"></i></span>
-              <span>arXiv</span>
-            </a>
-            <a href="#" class="button is-dark is-rounded">
-              <span class="icon"><i class="fab fa-github"></i></span>
-              <span>Code</span>
-            </a>
-            <a href="#" class="button is-dark is-rounded">
-              <span class="icon"><i class="fas fa-video"></i></span>
-              <span>Video</span>
-            </a>
-          </div>
+        <div class="publication-links" style="margin-top:1.8rem;">
+          <a href="https://doi.org/10.1007/978-3-032-37369-4_19" class="button is-dark is-rounded">
+            <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a>
+          <a href="https://github.com/tgy1221/MoBa-GS" class="button is-dark is-rounded">
+            <span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a>
+          <a href="#talk" class="button is-dark is-rounded">
+            <span class="icon"><i class="fas fa-play"></i></span><span>Video</span></a>
+          <a href="#bibtex" class="button is-dark is-rounded">
+            <span class="icon"><i class="fas fa-quote-left"></i></span><span>BibTeX</span></a>
         </div>
-
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  STAT HIGHLIGHTS                         ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
+<!-- ══════════════ STATS ══════════════ -->
 <section class="stats-section">
   <div class="container">
     <div class="columns is-centered has-text-centered">
-
       <div class="column is-2 stat-box">
-        <div class="stat-number">
-          <span class="stat-up">~</span>163
-          <span style="font-size:1.3rem;">FPS</span>
-        </div>
+        <div class="stat-number">24.14<span style="font-size:1.3rem;"> dB</span></div>
+        <div class="stat-label">Mean PSNR on NeRF-DS<br>(state of the art)</div>
+      </div>
+      <div class="column is-2 stat-box stat-divider">
+        <div class="stat-number">13<span style="font-size:1.3rem;"> min</span></div>
+        <div class="stat-label">Training time<br>(vs ~3 h for D-MiSo)</div>
+      </div>
+      <div class="column is-2 stat-box stat-divider">
+        <div class="stat-number">163<span style="font-size:1.3rem;"> FPS</span></div>
         <div class="stat-label">Real-time rendering<br>(time-invariant caching)</div>
       </div>
-
       <div class="column is-2 stat-box stat-divider">
-        <div class="stat-number">
-          <span class="stat-down">~</span>18
-          <span style="font-size:1.3rem;">min</span>
-        </div>
-        <div class="stat-label">Training time<br>(order-of-magnitude speedup)</div>
+        <div class="stat-number">11<span style="font-size:1.3rem;"> MB</span></div>
+        <div class="stat-label">Storage footprint<br>(~39k Gaussians)</div>
       </div>
-
       <div class="column is-2 stat-box stat-divider">
-        <div class="stat-number">
-          <span class="stat-down">~</span>11
-          <span style="font-size:1.3rem;">MB</span>
-        </div>
-        <div class="stat-label">Storage footprint<br>(compact representation)</div>
-      </div>
-
-      <div class="column is-2 stat-box stat-divider">
-        <div class="stat-number" style="font-size:1.7rem; padding-top:0.3rem;">
-          SfM-Free
-        </div>
+        <div class="stat-number" style="font-size:1.7rem; padding-top:.3rem;">SfM-Free</div>
         <div class="stat-label">Random initialization<br>no COLMAP required</div>
       </div>
-
-      <div class="column is-2 stat-box stat-divider">
-        <div class="stat-number" style="font-size:1.5rem; padding-top:0.2rem;">
-          SOTA<br><span style="font-size:1rem; color:#555;">Fidelity</span>
-        </div>
-        <div class="stat-label">Surpasses prior art on<br>D-NeRF &amp; NeRF-DS</div>
-      </div>
-
     </div>
   </div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  TEASER VIDEO / IMAGE                    ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
+<!-- ══════════════ TEASER ══════════════ -->
 <section class="teaser-section">
   <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-10">
-
-        <!--
-          REPLACE THIS BLOCK with your teaser.
-          Options:
-            <video autoplay muted loop playsinline src="static/videos/teaser.mp4" class="teaser-img"></video>
-            <img src="static/images/teaser.jpg" class="teaser-img" alt="MoBa-GS teaser">
-        -->
-        <div class="media-placeholder" style="aspect-ratio:21/8;">
-          <i class="fas fa-photo-film ph-icon"></i>
-          <strong>Teaser Video or Image</strong>
-          <span style="opacity:0.7;">→ static/videos/teaser.mp4 &nbsp;or&nbsp; static/images/teaser.jpg</span>
-        </div>
-
-        <p class="teaser-caption has-text-centered">
-          <strong>MoBa-GS</strong> faithfully captures complex non-rigid dynamics by introducing
-          a structural inversion: a low-frequency <em>dynamic canonical space</em> that models
-          coarse scene motion, coupled with a <em>Spatially-Varying Motion Basis</em> that
-          decomposes local kinematics per Gaussian. Time-invariant caching yields real-time
-          rendering at &gt;163&nbsp;FPS with only ~11&nbsp;MB storage and ~18&nbsp;min training —
-          all without SfM initialization.
-        </p>
-
-      </div>
-    </div>
+    <div class="columns is-centered"><div class="column is-10">
+      <video class="grid-video" autoplay muted loop playsinline preload="metadata"
+             poster="static/images/poster_nerfds_bell.jpg">
+        <source src="static/videos/nerfds_bell.mp4" type="video/mp4"></video>
+      <p class="teaser-caption has-text-centered">
+        <strong>MoBa-GS</strong> resolves the entanglement of motion and geometry with a
+        <em>structural inversion</em>: instead of factorizing motion over <em>time</em> with a
+        globally shared trajectory dictionary, we factorize over <em>space</em> &mdash; every
+        Gaussian predicts its own local motion basis from its canonical position. Because that
+        basis is time-invariant it can be cached, giving real-time rendering at
+        <strong>163&nbsp;FPS</strong> in <strong>~11&nbsp;MB</strong> after
+        <strong>13&nbsp;min</strong> of training &mdash; all from random initialization,
+        with no SfM point cloud.
+      </p>
+    </div></div>
   </div>
 </section>
 
+<!-- ══════════════ TALK ══════════════ -->
+<section class="video-section" id="talk">
+  <div class="container">
+    <div class="has-text-centered">
+      <h2 class="section-title">Presentation</h2>
+      <p style="color:#666; margin-bottom:2rem; font-size:.95rem;">Five-minute overview of the method and results.</p>
+    </div>
+    <div class="talk-wrap">
+      <div class="yt-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/GxudXByRqfI?start=6"
+                title="MoBa-GS — ECCV 2026 presentation"
+                loading="lazy" allowfullscreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"></iframe>
+      </div>
+      <p class="has-text-centered" style="margin-top:.9rem; font-size:.85rem; color:#777;">
+        Video unavailable in your region?
+        <a href="static/videos/presentation.mp4" style="color:#4a4ae0;">Download the MP4 (8&nbsp;MB)</a>.
+      </p>
+    </div>
+  </section>
 
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  ABSTRACT                                ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
+<!-- ══════════════ ABSTRACT ══════════════ -->
 <section class="abstract-section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-9 has-text-centered">
-
-        <h2 class="section-title">Abstract</h2>
-
-        <p class="abstract-text">
-          Faithfully capturing the intricate relationship between motion and geometry in dynamic
-          scenes is essential for 4D reconstruction. Recent state-of-the-art methods rely on
-          monolithic deformation networks or global time-basis factorizations that struggle to
-          represent complex, non-rigid topological changes. We propose <strong>MoBa-GS</strong>,
-          a framework that resolves this entanglement by introducing a structural inversion: a
-          spatially-factorized motion field coupled with adaptive geometric optimization. First,
-          our model learns a <em>low-frequency dynamic canonical space</em> to represent coarse
-          scene motion. Next, it decomposes complex, non-rigid motion into a
-          <strong>Spatially-Varying Motion Basis</strong> of local kinematics, predicted from the
-          canonical geometry, which is then linearly combined using dynamic blending weights.
-          This formulation directly acts as an implicit neural scaffold, recovering both geometry
-          and motion from random initialization, thereby removing the dependency on SfM point
-          cloud priors. This design is further augmented with <em>motion-guided densification</em>
-          and <em>positional annealing</em> to reduce geometry overfitting. Extensive experiments
-          show that our framework surpasses prior state-of-the-art methods in reconstruction
-          fidelity. Enabled by time-invariant caching, MoBa-GS requires an order-of-magnitude
-          shorter training time (~18&nbsp;minutes), a compact storage (~11&nbsp;MB), and achieves
-          real-time rendering speeds (~163&nbsp;FPS). Our work establishes a new foundation for
-          high-fidelity, efficient 4D representations without relying on explicit geometric priors.
-        </p>
-
-      </div>
-    </div>
-  </div>
+  <div class="container"><div class="columns is-centered"><div class="column is-8">
+    <h2 class="section-title has-text-centered">Abstract</h2>
+    <p class="abstract-text">
+      Faithfully capturing the intricate relationship between motion and geometry in dynamic
+      scenes is essential for 4D reconstruction. Recent state-of-the-art methods rely on
+      monolithic deformation networks or global time-basis factorizations that struggle to
+      represent complex, non-rigid deformation. We propose <strong>MoBa-GS</strong>, a framework
+      that resolves this entanglement by introducing a structural inversion: a spatially-factorized
+      motion field coupled with adaptive geometric optimization. First, our model learns a
+      low-frequency dynamic canonical space to represent coarse scene motion. Next, it decomposes
+      complex, non-rigid motion into a <strong>Spatially-Varying Motion Basis</strong> of local
+      kinematics, predicted from the canonical geometry, which is then linearly combined using
+      dynamic blending weights. This formulation acts as an implicit neural scaffold, recovering
+      both geometry and motion from random initialization and thereby removing the dependency on
+      SfM point cloud priors. The design is further augmented with motion-guided densification and
+      positional annealing to reduce geometry overfitting. Extensive experiments show that our
+      framework surpasses prior state-of-the-art methods in reconstruction fidelity while training
+      in roughly thirteen minutes and rendering in real time from an eleven-megabyte model.
+    </p>
+  </div></div></div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  METHOD                                  ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
+<!-- ══════════════ METHOD ══════════════ -->
 <section class="framework-section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-11">
-        <div class="has-text-centered">
-          <h2 class="section-title">Method</h2>
-        </div>
-
-        <!--
-          REPLACE with your pipeline figure:
-          <img src="static/images/framework.jpg" class="framework-img" alt="MoBa-GS pipeline">
-        -->
-        <div class="media-placeholder" style="aspect-ratio:16/7;">
-          <i class="fas fa-project-diagram ph-icon"></i>
-          <strong>Pipeline Overview Figure</strong>
-          <span style="opacity:0.7;">→ static/images/framework.jpg</span>
-        </div>
-
-        <p class="figure-caption">
-          <strong>Figure 1: MoBa-GS Overview.</strong>
-          (<strong>Stage 1</strong>) A low-frequency dynamic canonical space is learned to
-          capture coarse, global scene motion. (<strong>Stage 2</strong>) A Spatially-Varying
-          Motion Basis decomposes the residual non-rigid motion into local kinematic subspaces,
-          one per Gaussian, predicted from the canonical geometry. Dynamic blending weights
-          linearly combine the basis vectors into a full per-Gaussian deformation field.
-          (<strong>Training</strong>) Motion-guided densification and positional annealing
-          progressively refine geometry, removing the need for SfM initialization.
-          At test time, time-invariant feature caching decouples rendering from network
-          evaluation, achieving &gt;163&nbsp;FPS.
-        </p>
-
-      </div>
+  <div class="container"><div class="columns is-centered"><div class="column is-10">
+    <h2 class="section-title has-text-centered">Method</h2>
+    <img src="static/images/pipeline.jpg" class="framework-img" alt="MoBa-GS architecture">
+    <p class="figure-caption">
+      <strong>Figure 1: Overview.</strong> A <em>Base Motion Network</em> learns a low-frequency
+      prior that deforms canonical positions into a dynamic canonical space. The residual motion is
+      then factorized: a <em>Basis Predictor</em> maps the static canonical position to a local
+      motion basis <em>V</em>&nbsp;&isin;&nbsp;&#8477;<sup>3&times;K</sup>, while a
+      <em>Weight Predictor</em> maps the dynamic state to blending weights. Because
+      <em>V</em> never depends on <em>t</em>, it is pre-computed and cached once the geometry
+      stabilizes, reducing deformation at render time to a dot product.
+    </p>
+    <div style="margin-top:2.4rem;">
+      <img src="static/images/basis_timeline.jpg" class="fig-img" alt="Learned motion basis and predicted weights">
+      <p class="figure-caption">
+        <strong>Figure 2: The learned basis is interpretable.</strong> A static, time-invariant
+        toolkit of local motion primitives (middle) is combined with weights that change over time
+        (bottom) to match the ground-truth motion (top). Because the basis is a function of geometry
+        alone, it doubles as an unsupervised map of which regions are rigid and which deform.
+      </p>
     </div>
-  </div>
+  </div></div></div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  VIDEO COMPARISONS                       ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
+<!-- ══════════════ QUALITATIVE VIDEO ══════════════ -->
 <section class="video-section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-11">
-        <div class="has-text-centered">
-          <h2 class="section-title">Qualitative Comparisons</h2>
-          <p style="color:#666; margin-bottom:2rem; font-size:0.95rem;">
-            Novel view synthesis comparisons on D-NeRF and NeRF-DS datasets.
-          </p>
-        </div>
-
-        <!-- ── D-NeRF: Flame Salmon ── -->
-        <div class="video-compare-block">
-          <div class="video-scene-label">D-NeRF — Flame Salmon</div>
-          <div class="video-grid">
-            <div class="video-cell">
-              <span class="method-label label-ours">MoBa-GS (Ours)</span>
-              <!-- <video autoplay muted loop playsinline src="static/videos/ours_flame_salmon.mp4"></video> -->
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/ours_flame_salmon.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-scgs">SC-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/scgs_flame_salmon.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-defgs">Deformable-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/defgs_flame_salmon.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-4dgs">4D-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/4dgs_flame_salmon.mp4</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── D-NeRF: Jumping Jacks ── -->
-        <div class="video-compare-block">
-          <div class="video-scene-label">D-NeRF — Jumping Jacks</div>
-          <div class="video-grid">
-            <div class="video-cell">
-              <span class="method-label label-ours">MoBa-GS (Ours)</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/ours_jumping_jacks.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-scgs">SC-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/scgs_jumping_jacks.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-defgs">Deformable-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/defgs_jumping_jacks.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-4dgs">4D-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/4dgs_jumping_jacks.mp4</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── D-NeRF: Hell Warrior ── -->
-        <div class="video-compare-block">
-          <div class="video-scene-label">D-NeRF — Hell Warrior</div>
-          <div class="video-grid">
-            <div class="video-cell">
-              <span class="method-label label-ours">MoBa-GS (Ours)</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/ours_hell_warrior.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-scgs">SC-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/scgs_hell_warrior.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-defgs">Deformable-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/defgs_hell_warrior.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-4dgs">4D-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/4dgs_hell_warrior.mp4</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── NeRF-DS ── -->
-        <div class="video-compare-block">
-          <div class="video-scene-label">NeRF-DS — Real-world Scenes</div>
-          <div class="video-grid">
-            <div class="video-cell">
-              <span class="method-label label-ours">MoBa-GS (Ours)</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/ours_nerfds.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-scgs">SC-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/scgs_nerfds.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-dynmf">DynMF</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/dynmf_nerfds.mp4</span></div>
-            </div>
-            <div class="video-cell">
-              <span class="method-label label-4dgs">4D-GS</span>
-              <div class="media-placeholder"><i class="fas fa-film ph-icon"></i><span>static/videos/4dgs_nerfds.mp4</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Duplicate / add more scene blocks here as needed -->
-
-      </div>
+  <div class="container"><div class="columns is-centered"><div class="column is-11">
+    <div class="has-text-centered">
+      <h2 class="section-title">Qualitative Comparisons</h2>
+      <p style="color:#666; margin-bottom:2rem; font-size:.95rem;">
+        Novel-view synthesis on monocular real-world video. Each clip is a 2&times;2 grid &mdash;
+        ground truth and MoBa-GS on top, baselines below.
+      </p>
     </div>
-  </div>
+
+    <div class="scene-card">
+      <div class="scene-head">
+        <span class="scene-name">NeRF-DS &mdash; Basin</span>
+        <span class="scene-tag">Reflective &middot; thin structure</span>
+      </div>
+      <video class="grid-video" autoplay muted loop playsinline preload="metadata"
+             poster="static/images/poster_nerfds_basin.jpg">
+        <source src="static/videos/nerfds_basin.mp4" type="video/mp4"></video>
+    </div>
+
+    <div class="scene-card">
+      <div class="scene-head">
+        <span class="scene-name">NeRF-DS &mdash; Plate</span>
+        <span class="scene-tag">Fast motion</span>
+      </div>
+      <video class="grid-video" autoplay muted loop playsinline preload="metadata"
+             poster="static/images/poster_nerfds_plate.jpg">
+        <source src="static/videos/nerfds_plate.mp4" type="video/mp4"></video>
+    </div>
+
+    <div class="scene-card">
+      <div class="scene-head">
+        <span class="scene-name">HyperNeRF &mdash; Chicken</span>
+        <span class="scene-tag">Extreme non-rigid deformation</span>
+      </div>
+      <div style="max-width:420px; margin:0 auto;">
+        <video class="grid-video" autoplay muted loop playsinline preload="metadata"
+               poster="static/images/poster_hypernerf_chicken.jpg">
+          <source src="static/videos/hypernerf_chicken.mp4" type="video/mp4"></video>
+      </div>
+      <p class="figure-caption">Played at reduced speed. The deforming region is where the gap is clearest &mdash;
+        baselines lose the object boundary during fast motion.</p>
+    </div>
+
+  </div></div></div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  QUANTITATIVE RESULTS                    ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
+<!-- ══════════════ QUANTITATIVE ══════════════ -->
 <section class="results-section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-11">
-        <div class="has-text-centered">
-          <h2 class="section-title">Quantitative Results</h2>
-        </div>
+  <div class="container"><div class="columns is-centered"><div class="column is-10">
+    <h2 class="section-title has-text-centered">Quantitative Results</h2>
 
-        <!-- D-NeRF table -->
-        <p style="font-weight:700; color:#302b63; margin-bottom:0.7rem;">
-          Table 1 — D-NeRF Synthetic Dataset
-        </p>
-        <!--
-          REPLACE:
-          <img src="static/images/table_dnerf.png" class="results-table-img" alt="D-NeRF table">
-        -->
-        <div class="media-placeholder" style="aspect-ratio:16/5;">
-          <i class="fas fa-table ph-icon"></i>
-          <strong>Quantitative table (D-NeRF)</strong>
-          <span style="opacity:0.7;">→ static/images/table_dnerf.png</span>
-        </div>
-        <p class="figure-caption" style="margin-bottom:2rem;">
-          Comparison on D-NeRF synthetic dataset (PSNR / SSIM / LPIPS). MoBa-GS surpasses
-          prior art in reconstruction fidelity while delivering an order-of-magnitude reduction
-          in both training time and storage.
-        </p>
-
-        <!-- NeRF-DS table -->
-        <p style="font-weight:700; color:#302b63; margin-bottom:0.7rem;">
-          Table 2 — NeRF-DS Real-World Dataset
-        </p>
-        <div class="media-placeholder" style="aspect-ratio:16/5;">
-          <i class="fas fa-table ph-icon"></i>
-          <strong>Quantitative table (NeRF-DS)</strong>
-          <span style="opacity:0.7;">→ static/images/table_nerfds.png</span>
-        </div>
-        <p class="figure-caption">
-          Mean comparison across all NeRF-DS scenes. MoBa-GS handles real-world reflective
-          and non-rigid surfaces without SfM priors.
-        </p>
-
+    <div class="columns" style="margin-top:1.4rem;">
+      <div class="column is-7">
+        <div class="video-scene-label" style="margin-bottom:.8rem;">NeRF-DS &mdash; mean over 7 scenes</div>
+        <table class="rtable">
+          <thead><tr><th>Method</th><th>PSNR &uarr;</th><th>SSIM &uarr;</th><th>LPIPS &darr;</th></tr></thead>
+          <tbody>
+            <tr><td>SC-GS</td><td>22.25</td><td>0.824</td><td>0.203</td></tr>
+            <tr><td>4DGS</td><td>22.54</td><td>0.837</td><td>0.212</td></tr>
+            <tr><td>Motion-GS</td><td>23.71</td><td>0.831</td><td>0.240</td></tr>
+            <tr><td>Deformable-GS</td><td>23.76</td><td>0.848</td><td>0.180</td></tr>
+            <tr><td>D-MiSo</td><td>23.90</td><td>0.851</td><td><strong>0.151</strong></td></tr>
+            <tr class="ours"><td>MoBa-GS (Ours)</td><td>24.14</td><td>0.857</td><td>0.197</td></tr>
+          </tbody>
+        </table>
+        <p class="tbl-note">D-MiSo attains a lower LPIPS; we lead on PSNR and SSIM.</p>
+      </div>
+      <div class="column is-5">
+        <div class="video-scene-label" style="margin-bottom:.8rem;">HyperNeRF &mdash; mean over 4 scenes</div>
+        <table class="rtable">
+          <thead><tr><th>Method</th><th>PSNR &uarr;</th><th>SSIM &uarr;</th></tr></thead>
+          <tbody>
+            <tr><td>SC-GS</td><td>20.92</td><td>0.63</td></tr>
+            <tr><td>MotionGS</td><td>20.96</td><td>0.50</td></tr>
+            <tr><td>Deformable-GS</td><td>22.06</td><td>0.59</td></tr>
+            <tr><td>D-MiSo</td><td>22.47</td><td>0.62</td></tr>
+            <tr class="ours"><td>MoBa-GS (Ours)</td><td>22.73</td><td>0.63</td></tr>
+          </tbody>
+        </table>
+        <p class="tbl-note">LPIPS omitted following the protocol of MotionGS.</p>
       </div>
     </div>
-  </div>
+
+    <div style="margin-top:2.2rem;">
+      <div class="video-scene-label" style="margin-bottom:.8rem;">Efficiency &mdash; NeRF-DS, single NVIDIA A100</div>
+      <table class="rtable">
+        <thead><tr><th>Method</th><th>Training time</th></tr></thead>
+        <tbody>
+          <tr><td>D-MiSo</td><td>~3 hours</td></tr>
+          <tr class="ours"><td>MoBa-GS (Ours)</td><td>13 min</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-note">MoBa-GS renders at <strong>163&nbsp;FPS</strong> from
+         <strong>~39k Gaussians</strong> in <strong>11.3&nbsp;MB</strong>.
+         Both methods timed on the same single NVIDIA A100.</p>
+    </div>
+
+  </div></div></div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  VISUAL COMPARISONS (images)             ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
+<!-- ══════════════ QUALITATIVE STILLS ══════════════ -->
 <section class="qual-section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-11">
-        <div class="has-text-centered">
-          <h2 class="section-title">Visual Comparisons</h2>
-        </div>
-
-        <!--
-          REPLACE:
-          <img src="static/images/qual_dnerf.png" class="framework-img" alt="D-NeRF qualitative">
-        -->
-        <div class="media-placeholder" style="aspect-ratio:16/6; margin-bottom:0.9rem;">
-          <i class="fas fa-images ph-icon"></i>
-          <strong>D-NeRF qualitative comparison</strong>
-          <span style="opacity:0.7;">→ static/images/qual_dnerf.png</span>
-        </div>
-        <p class="figure-caption" style="margin-bottom:2rem;">
-          <strong>Figure 2: D-NeRF qualitative results.</strong>
-          MoBa-GS recovers sharper boundaries and reduces floaters in fast-moving regions
-          compared to SC-GS, Deformable-GS, and 4D-GS.
-        </p>
-
-        <div class="media-placeholder" style="aspect-ratio:16/6; margin-bottom:0.9rem;">
-          <i class="fas fa-images ph-icon"></i>
-          <strong>NeRF-DS qualitative comparison</strong>
-          <span style="opacity:0.7;">→ static/images/qual_nerfds.png</span>
-        </div>
-        <p class="figure-caption">
-          <strong>Figure 3: NeRF-DS qualitative results.</strong>
-          The Spatially-Varying Motion Basis captures per-region motion heterogeneity on
-          real-world reflective and deformable surfaces with high fidelity.
-        </p>
-
-      </div>
-    </div>
-  </div>
+  <div class="container"><div class="columns is-centered"><div class="column is-10">
+    <h2 class="section-title has-text-centered">Learned Motion Basis</h2>
+    <img src="static/images/basis_viz.jpg" class="fig-img" alt="Learned spatially-varying motion basis">
+    <p class="figure-caption">
+      <strong>Figure 3: Spatially-varying basis vectors.</strong> Basis vectors for the most rigid
+      point (left) and the most non-rigid point (right) in the canonical space of the
+      &lsquo;As&rsquo; scene. The rigid point&rsquo;s basis is well distributed, indicating capacity
+      for general transformations; the non-rigid point&rsquo;s is directionally aligned, a
+      specialized representation for localized deformation.
+    </p>
+  </div></div></div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  ABLATION                                ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
-<section class="ablation-section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-11">
-        <div class="has-text-centered">
-          <h2 class="section-title">Ablation Studies</h2>
-        </div>
-
-        <!--
-          REPLACE:
-          <img src="static/images/ablation.png" class="framework-img" alt="Ablation">
-        -->
-        <div class="media-placeholder" style="aspect-ratio:16/6;">
-          <i class="fas fa-flask ph-icon"></i>
-          <strong>Ablation table / figure</strong>
-          <span style="opacity:0.7;">→ static/images/ablation.png</span>
-        </div>
-        <p class="figure-caption">
-          <strong>Figure 4: Ablation studies.</strong>
-          We ablate the dynamic canonical space, the Spatially-Varying Motion Basis,
-          motion-guided densification, and positional annealing. Each component provides
-          measurable, complementary improvements in both fidelity and efficiency.
-        </p>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  BIBTEX                                  ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
-<section class="bibtex-section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-9">
-        <div class="has-text-centered">
-          <h2 class="section-title">BibTeX</h2>
-        </div>
-
-<pre class="bibtex-block">@inproceedings{tan2026mobags,
-  author    = {Tan, Guan Yuan and Pal, Arghya and Rajanala, Sailaja
-               and Phan, Rapha{\"{e}}l C-W and Ting, Chee-Ming},
-  title     = {MoBa-GS: Learning a Spatially-Varying Motion Basis
-               over a Dynamic Canonical Space for 4D Reconstruction},
+<!-- ══════════════ BIBTEX ══════════════ -->
+<section class="bibtex-section" id="bibtex">
+  <div class="container"><div class="columns is-centered"><div class="column is-8">
+    <h2 class="section-title has-text-centered">BibTeX</h2>
+<pre style="background:#1a1a2e; color:#e6e6f0; padding:1.4rem; border-radius:10px; overflow-x:auto; font-size:.85rem; line-height:1.6;">@inproceedings{tan2026mobags,
+  title     = {MoBa-GS: Learning a Spatially-Varying Motion Basis over a
+               Dynamic Canonical Space for 4D Reconstruction},
+  author    = {Tan, Guan Yuan and Pal, Arghya and Rajanala, Sailaja and
+               Phan, Rapha{\"e}l C.-W. and Ting, Chee-Ming},
   booktitle = {European Conference on Computer Vision (ECCV)},
-  year      = {2026},
+  year      = {2026}
 }</pre>
-
-      </div>
-    </div>
-  </div>
+  </div></div></div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════════╗ -->
-<!-- ║  FOOTER                                  ║ -->
-<!-- ╚══════════════════════════════════════════╝ -->
-<footer class="footer">
-  <div class="container">
-    <div class="content has-text-centered">
-      <p>
-        This website is licensed under a
-        <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
-          Creative Commons Attribution-ShareAlike 4.0 International License</a>.
-      </p>
-      <p>
-        Website template adapted from
-        <a href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies</a>.
-        Back to <a href="https://tgy1221.github.io/">Tan Guan Yuan</a>.
-      </p>
-    </div>
+<footer class="footer" style="background:#1a1a2e; color:rgba(255,255,255,.7); padding:2.4rem 0;">
+  <div class="container has-text-centered" style="font-size:.88rem;">
+    <p>Website template adapted from <a href="https://nerfies.github.io" style="color:#f5c518;">Nerfies</a>.
+       Content &copy; the authors.</p>
   </div>
 </footer>
 
